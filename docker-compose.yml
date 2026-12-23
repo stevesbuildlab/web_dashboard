@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  server-monitor-dashboard:
+    build: .
+    container_name: server-monitor-dashboard
+    ports:
+      - "5000:5000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./logs:/app/logs
+    restart: unless-stopped
+    environment:
+      - FLASK_ENV=production
